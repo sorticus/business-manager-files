@@ -1,17 +1,18 @@
 {
-  "skill_file": "skill-trade-business-manager-reference.md",
-  "companion_skill_file": "skill-trade-business-manager-reference-2.md",
+  "skill_file": "references/reference-1.md",
+  "companion_skill_file": "references/reference-2.md",
   "companion_skill_files": [
-    "skill-trade-business-manager-reference.md",
-    "skill-trade-business-manager-reference-2.md",
-    "skill-trade-business-manager-reference-3.md"
+    "references/reference-1.md",
+    "references/reference-2.md",
+    "references/reference-3.md"
   ],
-  "line_base": "1-indexed lines of the skill body: line 1 is the first line after the closing --- line when the skill text starts with a --- frontmatter block, otherwise the first line of the file (see read_rule)",
-  "read_rule": "A quiet chat or routine reads 0 bytes of this file. Read only start_byte through end_byte of the named span or line when that task is due. Never load the whole reference skill, and never load all of Message patterns for one line. Every start_byte, end_byte and line number counts from the start of the skill body: when the skill text starts with a --- frontmatter block (a saved app skill), byte 0 is the first byte and line 1 the first line after the closing --- line of that block; a plain body file with no frontmatter counts from its first byte and line 1. The size of the frontmatter never changes a number. saved_skill_names gives the saved skill name for each file name. When a skill names one of the 8 skills in local_files (by file name or saved skill name) and that skill is saved on this bot, read it as before. When it is not saved, read its local file in local_files.folder instead, with the same byte and line numbers (a plain body file: it counts from its first byte and line 1). Before reading a local file, check its SHA-256 against its sha256 in local_files. If the file is missing or does not match, download it from its url in local_files (no login) and check again; if it still does not match, do not use it: tell the owner in one line that the reference files could not be checked, and stop that task (never guess the text from memory). Never edit those local files, and never download them from any other URL.",
+  "skill_files_directory": "/skill-files/library/trade-business-manager",
+  "line_base": "1-indexed lines of the frontmatter-stripped helper file: line 1 is the first line after the closing --- line when the text starts with a --- frontmatter block, otherwise the first line of the file (see read_rule)",
+  "read_rule": "A quiet chat or routine reads 0 bytes of this file. Read only start_byte through end_byte of the named span or line when that task is due. Never load the whole reference skill, and never load all of Message patterns for one line. Every start_byte, end_byte and line number counts from the start of the skill body: when the skill text starts with a --- frontmatter block (a saved app skill), byte 0 is the first byte and line 1 the first line after the closing --- line of that block; a plain body file with no frontmatter counts from its first byte and line 1. The size of the frontmatter never changes a number. saved_skill_names gives the saved skill name for each file name. On Grok Bot 1.13.1 the helper files live under skill_files_directory: Read /skill-files/library/trade-business-manager/<skill_file> with offset = start_line and limit = end_line - start_line + 1. Skill(name, file=...) does not open user-library helper files. When a skill names one of the 8 skills in local_files (by file name or saved skill name) and that skill is saved on this bot, read it as before. When it is not saved, read its local file in local_files.folder instead, with the same byte and line numbers (a plain body file: it counts from its first byte and line 1). Before reading a local file, check its SHA-256 against its sha256 in local_files. If the file is missing or does not match, download it from its url in local_files (no login) and check again; if it still does not match, do not use it: tell the owner in one line that the reference files could not be checked, and stop that task (never guess the text from memory). Never edit those local files, and never download them from any other URL.",
   "saved_skill_names": {
-    "skill-trade-business-manager-reference.md": "trade-business-manager-reference",
-    "skill-trade-business-manager-reference-2.md": "trade-business-manager-reference-2",
-    "skill-trade-business-manager-reference-3.md": "trade-business-manager-reference-3"
+    "references/reference-1.md": "trade-business-manager-reference",
+    "references/reference-2.md": "trade-business-manager-reference-2",
+    "references/reference-3.md": "trade-business-manager-reference-3"
   },
   "local_files": {
     "folder": "/workspace/business-manager-files/",
@@ -117,105 +118,105 @@
       "end_line": 6,
       "start_byte": 738,
       "end_byte": 1533,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Board display": {
       "start_line": 7,
       "end_line": 10,
       "start_byte": 1533,
       "end_byte": 16704,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Board Page tabs": {
       "start_line": 11,
       "end_line": 22,
       "start_byte": 16704,
       "end_byte": 23485,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Timesheets": {
       "start_line": 23,
       "end_line": 27,
       "start_byte": 23485,
       "end_byte": 31111,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Money integrity": {
       "start_line": 28,
       "end_line": 32,
       "start_byte": 31111,
       "end_byte": 36186,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Urgent mail": {
       "start_line": 33,
       "end_line": 47,
       "start_byte": 36186,
       "end_byte": 44578,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Old jobs and home apps": {
       "start_line": 48,
       "end_line": 50,
       "start_byte": 44578,
       "end_byte": 49575,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Working with a chief of staff bot (optional)": {
       "start_line": 51,
       "end_line": 53,
       "start_byte": 49575,
       "end_byte": 50184,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Routine prompts (create exactly these at setup step 12)": {
       "start_line": 54,
       "end_line": 101,
       "start_byte": 50184,
       "end_byte": 62559,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## Sheet template": {
       "start_line": 102,
       "end_line": 319,
       "start_byte": 62559,
       "end_byte": 92049,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "## GST and rounding": {
       "start_line": 2,
       "end_line": 15,
       "start_byte": 146,
       "end_byte": 3018,
-      "skill_file": "skill-trade-business-manager-reference-3.md"
+      "skill_file": "references/reference-3.md"
     },
     "## Repeat jobs": {
       "start_line": 16,
       "end_line": 31,
       "start_byte": 3018,
       "end_byte": 13597,
-      "skill_file": "skill-trade-business-manager-reference-3.md"
+      "skill_file": "references/reference-3.md"
     },
     "## Subcontractor bills": {
       "start_line": 32,
       "end_line": 48,
       "start_byte": 13597,
       "end_byte": 21855,
-      "skill_file": "skill-trade-business-manager-reference-3.md"
+      "skill_file": "references/reference-3.md"
     },
     "## Retention": {
       "start_line": 49,
       "end_line": 62,
       "start_byte": 21855,
       "end_byte": 29214,
-      "skill_file": "skill-trade-business-manager-reference-3.md"
+      "skill_file": "references/reference-3.md"
     },
     "## Board steps": {
       "start_line": 63,
       "end_line": 74,
       "start_byte": 29214,
       "end_byte": 36002,
-      "skill_file": "skill-trade-business-manager-reference-3.md"
+      "skill_file": "references/reference-3.md"
     }
   },
   "subsections": {
@@ -224,42 +225,42 @@
       "end_line": 66,
       "start_byte": 52392,
       "end_byte": 54011,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "### Morning list": {
       "start_line": 67,
       "end_line": 73,
       "start_byte": 54011,
       "end_byte": 56517,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "### Daily money check": {
       "start_line": 74,
       "end_line": 80,
       "start_byte": 56517,
       "end_byte": 58160,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "### Send-window pickup": {
       "start_line": 81,
       "end_line": 87,
       "start_byte": 58160,
       "end_byte": 59148,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "### End-of-day sweep": {
       "start_line": 88,
       "end_line": 94,
       "start_byte": 59148,
       "end_byte": 60575,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "### Weekly check-and-improve": {
       "start_line": 95,
       "end_line": 101,
       "start_byte": 60575,
       "end_byte": 62559,
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     }
   },
   "spans": {
@@ -409,7 +410,7 @@
       "start_byte": 1550,
       "end_byte": 14347,
       "label": "Board display",
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "Invoiced, Paid & Done detail": {
       "start_line": 9,
@@ -417,7 +418,7 @@
       "start_byte": 14347,
       "end_byte": 16704,
       "label": "Invoiced, Paid & Done detail",
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "Timesheets": {
       "start_line": 23,
@@ -425,7 +426,7 @@
       "start_byte": 23485,
       "end_byte": 31111,
       "label": "Timesheets",
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "Owner sent it": {
       "start_line": 166,
@@ -433,7 +434,7 @@
       "start_byte": 76489,
       "end_byte": 77168,
       "label": "Owner sent it",
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "Ambiguous payments": {
       "start_line": 30,
@@ -441,7 +442,7 @@
       "start_byte": 33636,
       "end_byte": 34630,
       "label": "Ambiguous payments",
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "Reminder draft ids": {
       "start_line": 148,
@@ -449,7 +450,7 @@
       "start_byte": 73060,
       "end_byte": 73791,
       "label": "Reminder draft ids",
-      "skill_file": "skill-trade-business-manager-reference-2.md"
+      "skill_file": "references/reference-2.md"
     },
     "learning": {
       "start_line": 55,
@@ -464,7 +465,7 @@
       "end_line": 31,
       "start_byte": 3018,
       "end_byte": 13597,
-      "skill_file": "skill-trade-business-manager-reference-3.md",
+      "skill_file": "references/reference-3.md",
       "label": "repeat_jobs",
       "section": "## Repeat jobs"
     },
@@ -473,7 +474,7 @@
       "end_line": 48,
       "start_byte": 13597,
       "end_byte": 21855,
-      "skill_file": "skill-trade-business-manager-reference-3.md",
+      "skill_file": "references/reference-3.md",
       "label": "subcontractor_bills",
       "section": "## Subcontractor bills"
     },
@@ -482,7 +483,7 @@
       "end_line": 62,
       "start_byte": 21855,
       "end_byte": 29214,
-      "skill_file": "skill-trade-business-manager-reference-3.md",
+      "skill_file": "references/reference-3.md",
       "label": "retention",
       "section": "## Retention"
     }

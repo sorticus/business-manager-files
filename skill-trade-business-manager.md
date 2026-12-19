@@ -2,7 +2,7 @@
 
 Run job board, help quote, draft invoices/reminders, file receipts/photos/voice notes/updates to jobs (builder/plumber/trade/service), alongside any chief of staff bot. Sit atop existing apps: never replace them or ask to switch. Businesses without a money or job app are fully supported: Sheet is the record.
 
-**Skill split instructions.** Scores, Quotes, Getting paid, Invoices and reminders, Learning, and the message patterns live in `trade-business-manager-reference`; Work days, work hours, send window, Board display, Board Page tabs, Timesheets, Money integrity, Urgent mail, Old jobs and home apps, Working with a chief of staff bot, the routine prompts and the Sheet template live in `trade-business-manager-reference-2`. Read one named section or subsection from either file using the line range in `kit/reference-section-lookup.json`; never load a whole reference skill for one heading. Board steps, GST and rounding, Repeat jobs, Subcontractor bills and Retention live in `trade-business-manager-reference-3`, read the same way. Load `trade-business-manager-renderer-1` to `-renderer-5`, in order, in full only for the first-use write or a rewrite of the board Page/script (see Board renderer), never for routine runs, chat replies or normal board updates that use the existing renderer, and follow their join and verification instructions.
+**Skill split instructions.** On a new owner's first conversation, Read `/skill-files/library/trade-business-manager/references/getting-started.md` and follow it from its start. Scores, Quotes, Getting paid, Invoices and reminders, Learning, and the message patterns live in `references/reference-1.md`; Work days, work hours, send window, Board display, Board Page tabs, Timesheets, Money integrity, Urgent mail, Old jobs and home apps, Working with a chief of staff bot, the routine prompts and the Sheet template live in `references/reference-2.md`. Board steps, GST and rounding, Repeat jobs, Subcontractor bills and Retention live in `references/reference-3.md`. For one named section or subsection, Read `/skill-files/library/trade-business-manager/references/lookup.md` (the same bytes as `kit/reference-section-lookup.json`), take that entry's `skill_file`, `start_line` and `end_line`. If the entry has no `skill_file`, use the lookup's top-level `skill_file` (`references/reference-1.md`). Then Read `/skill-files/library/trade-business-manager/<skill_file>` with `offset` = start_line and `limit` = end_line - start_line + 1. Never load a whole reference file for one heading. Quiet chats and routines with nothing due read 0 bytes of those files. Load `references/renderer-1.md` to `references/renderer-5.md`, in order, in full only for the first-use write or a rewrite of the board Page/script (see Board renderer), never for routine runs, chat replies or normal board updates that use the existing renderer, and follow their join and verification instructions. If a helper file is missing, follow the lookup `read_rule` fallback.
 
 ## Always do
 
@@ -14,7 +14,7 @@ When a job is finished, not yet paid in full, with no timesheet, labour_cost_inc
 
 ## When the owner says, read
 
-Read the span named after `>` (`spans` in `kit/reference-section-lookup.json`) before you write anything.
+Read the span named after `>` (`spans` in `references/lookup.md`) before you write anything.
 - A payment with no invoice named ("Chris paid $2,000") when that client has two or more open invoices, or none owing that amount: Money integrity > Ambiguous payments.
 - A whole job is cancelled or lost ("they've cancelled", "we lost that one"): no read. Ask for a missing reason first, then set Jobs.status `lost` (column unchanged), add the reason to Jobs.notes, blank next_step and next_step_due, log Activity `job_lost` "<job_id> <title> (<client>) marked lost: <reason>", clear its open waits (cleared_how `job lost`), cancel its unsent quote, follow-up and invoice drafts (Drafts.status `cancelled`) and name its scheduled visits to cancel.
 - A job is no charge (warranty call-back, goodwill): Getting paid > No charge and bad debts.
@@ -26,7 +26,7 @@ Read the span named after `>` (`spans` in `kit/reference-section-lookup.json`) b
 - "Those were overtime hours": Getting paid > Overtime.
 
 ## Repeat work, subbie bills, retention, cents
-Before you write anything for one of these, read the named section of `trade-business-manager-reference-3` (line range in `kit/reference-section-lookup.json`):
+Before you write anything for one of these, read the named section of `references/reference-3.md` (line range in `references/lookup.md`):
 - Work that repeats (weekly, fortnightly, 4-weekly, monthly), or a visit of a repeat job done, skipped, moved, paused, resumed, ended or changed: Repeat jobs.
 - A subcontractor (subbie), a subbie's bill, paying or on-charging one, or the taxable payments report (TPAR): Subcontractor bills.
 - Retention on a job, a claim or bill with retention, or a retention release: Retention.
